@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N S MARKET Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #0d1117; 
+            color: #184A45;
+            padding: 30px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 950px;
+            background: #B0B8B4;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            padding: 32px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #184A45;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #184A45;
+            border-bottom: 2px solid rgba(24, 74, 69, 0.2);
+            padding-bottom: 8px;
+        }
+
+        .more-btn {
+            background: #FC766A;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(252, 118, 106, 0.3);
+        }
+
+        .more-btn:hover { 
+            background: #e56256; 
+            transform: translateY(-1px);
+        }
+        
+        .nav-dropdown-container { 
+            display: none; 
+            margin-bottom: 24px; 
+        }
+
+        .nav-dropdown-container.visible { 
+            display: block; 
+        }
+
+        .activity-select {
+            width: 100%;
+            padding: 12px 16px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #184A45;
+            background-color: #ffffff;
+            border: 2px solid #184A45;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            outline: none;
+        }
+
+        .activity-select:focus {
+            border-color: #FC766A;
+            box-shadow: 0 0 0 3px rgba(252, 118, 106, 0.3);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .form-grid { 
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 16px; 
+            margin-bottom: 24px; 
+        }
+
+        @media (min-width: 600px) {
+            .form-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .form-group { 
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        .entity-frame {
+            background-color: #12181b;
+            border-radius: 12px;
+            padding: 14px 18px;
+            grid-column: 1 / -1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .entity-frame label.frame-title {
+            color: #FC766A;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            text-transform: none;
+            font-size: 0.95rem;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .hidden-field { display: none !important; }
+        
+        label { 
+            margin-bottom: 6px; 
+            font-family: 'Inter', sans-serif;
+            font-weight: 600; 
+            font-size: 0.85rem; 
+            color: #184A45;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select { 
+            font-family: 'Roboto', sans-serif;
+            padding: 12px 14px; 
+            border: 1px solid transparent; 
+            border-radius: 8px; 
+            font-size: 0.95rem;
+            outline: none;
+            background-color: #ffffff;
+            color: #184A45;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[readonly] {
+            background-color: #e2e8e5;
+            color: #0e2d2a;
+            font-weight: 600;
+        }
+
+        input:focus, select:focus {
+            border-color: #FC766A;
+            box-shadow: 0 0 0 3px rgba(252, 118, 106, 0.4);
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .report-btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px; 
+            background: #FC766A; 
+            color: #ffffff; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem; 
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 12px rgba(252, 118, 106, 0.3);
+        }
+
+        .report-btn:hover {
+            background: #e56256;
+            transform: translateY(-1px);
+        }
+
+        .total-badge-container {
+            background: #184A45;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 220px;
+            box-shadow: 0 4px 12px rgba(24, 74, 69, 0.3);
+        }
+
+        .total-badge-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #B0B8B4;
+            font-weight: 600;
+        }
+
+        .total-badge-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .table-container {
+            grid-column: 1 / -1;
+            overflow-x: auto;
+            margin-top: 8px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        table.items-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            color: #184A45;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        table.items-table th {
+            background-color: #184A45;
+            color: #ffffff;
+            padding: 10px 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        table.items-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table.items-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table.items-table tfoot td {
+            font-weight: 700;
+            background-color: #f1f5f3;
+            color: #184A45;
+            border-top: 2px solid #184A45;
+        }
+
+        button.submit-btn { 
+            width: 100%;
+            padding: 14px; 
+            background: #184A45; 
+            color: #ffffff; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem; 
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 12px rgba(24, 74, 69, 0.2);
+        }
+
+        button.submit-btn:hover { 
+            background: #103330; 
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="top-bar">
+        <h1>N S Market System</h1>
+        <button type="button" id="toggleMoreBtn" class="more-btn" onclick="toggleMoreActivities()">More Activities ⚙️</button>
+    </div>
+
+    <!-- Navigation Dropdown -->
+    <div id="navDropdownContainer" class="nav-dropdown-container">
+        <select id="activitySelect" class="activity-select" onchange="switchTabFromSelect(this.value)">
+            <option value="stockTab">Stock Management</option>
+            <option value="customersTab">Customers</option>
+            <option value="paymentTab">Record Payment</option>
+            <option value="creditorsTab">Creditors</option>
+            <option value="reportTab">Report</option>
+        </select>
+    </div>
+
+    <!-- 1. TRANSACTIONS TAB -->
+    <div id="transactionsTab" class="tab-content active">
+        <h2>New Transaction</h2>
+        <form id="transactionForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Transaction Type *</label>
+                    <select id="TransactionType" onchange="handleFormFiltering()">
+                        <option value="Sales">Sales</option>
+                        <option value="Purchase">Purchase</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Stock Item *</label>
+                    <select id="StockID" onchange="autoFillStockDetails()" required>
+                        <option value="">-- Select Stock --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="Description" placeholder="Auto-filled or custom">
+                </div>
+                <div class="form-group">
+                    <label>Purchase Price (Rwf)</label>
+                    <input type="number" step="0.01" id="PurchasePrice" value="0.00" oninput="calculateTotals()">
+                </div>
+                <div class="form-group">
+                    <label>Sale Price (Rwf)</label>
+                    <input type="number" step="0.01" id="SalePrice" value="0.00" oninput="calculateTotals()">
+                </div>
+                <div class="form-group">
+                    <label>Quantity *</label>
+                    <input type="number" id="Quantity" value="1" min="1" required oninput="calculateTotals()">
+                </div>
+
+                <div class="form-group" id="totalSaleGroup">
+                    <label>Total Sale (Rwf)</label>
+                    <input type="text" id="TotalSale" value="0.00 Rwf" readonly>
+                </div>
+                <div class="form-group hidden-field" id="totalPurchaseGroup">
+                    <label>Total Purchase (Rwf)</label>
+                    <input type="text" id="TotalPurchase" value="0.00 Rwf" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Type *</label>
+                    <select id="PaymentType" onchange="handleFormFiltering()">
+                        <option value="Cash">Cash</option>
+                        <option value="Credit">Credit</option>
+                    </select>
+                </div>
+
+                <div class="form-group hidden-field" id="paymentDateGroup">
+                    <label>Payment Due Date</label>
+                    <input type="date" id="PaymentDate">
+                </div>
+                <div class="form-group hidden-field" id="customerGroup">
+                    <label>Customer *</label>
+                    <select id="TransCustomerID">
+                        <option value="">-- Select Customer --</option>
+                    </select>
+                </div>
+                <div class="form-group hidden-field" id="creditorGroup">
+                    <label>Creditor *</label>
+                    <select id="TransCreditorID">
+                        <option value="">-- Select Creditor --</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">Save Transaction</button>
+        </form>
+    </div>
+
+    <!-- 2. STOCK TAB -->
+    <div id="stockTab" class="tab-content">
+        <h2>Add Stock Item</h2>
+        <form id="stockForm">
+            <div class="form-grid">
+                <div class="form-group"><label>Item Description *</label><input type="text" id="StockDescription" required></div>
+                <div class="form-group"><label>Purchase Price (Rwf) *</label><input type="number" step="0.01" id="StockPurchasePrice" value="0.00" required></div>
+                <div class="form-group"><label>Sale Price (Rwf) *</label><input type="number" step="0.01" id="StockSalePrice" value="0.00" required></div>
+                <div class="form-group"><label>Quantity *</label><input type="number" id="StockQuantity" value="0" required></div>
+                <div class="form-group"><label>Item Image (URL or Path)</label><input type="text" id="StockItemImage"></div>
+                <div class="form-group"><label>Expiration Date</label><input type="date" id="StockExpiredDate"></div>
+            </div>
+            <button type="submit" class="submit-btn">Save Stock Item</button>
+        </form>
+    </div>
+
+    <!-- 3. CUSTOMERS TAB -->
+    <div id="customersTab" class="tab-content">
+        <h2>Add Customer</h2>
+        <form id="customerForm">
+            <div class="form-grid">
+                <div class="form-group"><label>Customer Names *</label><input type="text" id="CustomerNames" required></div>
+                <div class="form-group"><label>Customer Address</label><input type="text" id="CustomerAddress"></div>
+                <div class="form-group"><label>Customer Number</label><input type="text" id="CustomerNumber"></div>
+                <div class="form-group"><label>Photo URL</label><input type="text" id="CustomerPhoto"></div>
+            </div>
+            <button type="submit" class="submit-btn">Save Customer</button>
+        </form>
+    </div>
+
+    <!-- 4. PAYMENT TAB -->
+    <div id="paymentTab" class="tab-content">
+        <h2>Record Payment</h2>
+        <form id="paymentForm">
+            <div class="form-grid">
+                <div class="entity-frame">
+                    <label class="frame-title">SELECT ENTITY TYPE *</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="entityType" value="Customer" checked onchange="togglePaymentEntity()"> Customer
+                        </label>
+                        <label>
+                            <input type="radio" name="entityType" value="Creditor" onchange="togglePaymentEntity()"> Creditor
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label id="payEntityLabel">Customer *</label>
+                    <select id="PayEntitySelect" required onchange="loadEntityTransactions(this.value)">
+                        <option value="">-- Select Customer --</option>
+                    </select>
+                </div>
+
+                <div class="table-container" id="itemsTableContainer">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>TX ID</th>
+                                <th>Item Description</th>
+                                <th>Price (Rwf)</th>
+                                <th>Qty</th>
+                                <th>Total (Rwf)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #888;">Select a customer or creditor to view taken items</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="4" style="text-align: right;">Grand Total:</td>
+                                <td id="tableGrandTotal">0.00 Rwf</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Amount (Rwf) *</label>
+                    <input type="number" step="0.01" id="PaymentAmount" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Date</label>
+                    <input type="date" id="PaymentDatePay">
+                </div>
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label>Payment Status *</label>
+                    <select id="PayPaymentStatus" required>
+                        <option value="Pending">Pending</option>
+                        <option value="Paid" selected>Paid</option>
+                        <option value="Defaulted">Defaulted</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">Record Payment</button>
+        </form>
+    </div>
+
+    <!-- 5. CREDITORS TAB -->
+    <div id="creditorsTab" class="tab-content">
+        <h2>Add Creditor</h2>
+        <form id="creditorForm">
+            <div class="form-grid">
+                <div class="form-group"><label>Creditor Names *</label><input type="text" id="CreditorNames" required></div>
+                <div class="form-group"><label>Creditor Address</label><input type="text" id="CreditorAddress"></div>
+                <div class="form-group"><label>Creditors Number</label><input type="text" id="CreditorsNumber"></div>
+                <div class="form-group"><label>Photo URL</label><input type="text" id="CreditorsPhoto"></div>
+            </div>
+            <button type="submit" class="submit-btn">Save Creditor</button>
+        </form>
+    </div>
+
+    <!-- 6. REPORT TAB -->
+    <div id="reportTab" class="tab-content">
+        <h2>Generate Market Report</h2>
+        <form id="reportForm" onsubmit="generateReport(event)">
+            <div class="form-grid">
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label>Report Type *</label>
+                    <select id="ReportType" required onchange="handleReportFilterVisibility()">
+                        <option value="Sales">Sales & Transactions Report</option>
+                        <option value="Outstanding">Outstanding Credit / Debt Report</option>
+                        <option value="Stock">Inventory Stock Status</option>
+                        <option value="Payments">Paid and Received Money History</option>
+                    </select>
+                </div>
+
+                <!-- Entity Scope Radio Buttons -->
+                <div class="entity-frame" id="reportEntityFrame">
+                    <label class="frame-title">FILTER ENTITY SCOPE</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="reportEntityScope" value="All" checked onchange="handleReportFilterVisibility()"> All
+                        </label>
+                        <label>
+                            <input type="radio" name="reportEntityScope" value="Customer" onchange="handleReportFilterVisibility()"> Customers
+                        </label>
+                        <label>
+                            <input type="radio" name="reportEntityScope" value="Creditor" onchange="handleReportFilterVisibility()"> Creditors
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Customer Filter Dropdown -->
+                <div class="form-group hidden-field" id="reportCustomerGroup">
+                    <label>Select Customer</label>
+                    <select id="ReportCustomerID">
+                        <option value="">All Customers</option>
+                    </select>
+                </div>
+
+                <!-- Creditor Filter Dropdown -->
+                <div class="form-group hidden-field" id="reportCreditorGroup">
+                    <label>Select Creditor</label>
+                    <select id="ReportCreditorID">
+                        <option value="">All Creditors</option>
+                    </select>
+                </div>
+
+                <!-- Transaction Type Filter (ONLY VISIBLE ON GLOBAL REPORT) -->
+                <div class="form-group hidden-field" id="reportTransTypeGroup">
+                    <label>Transaction Type</label>
+                    <select id="ReportTransType">
+                        <option value="">All Types</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Purchase">Purchase</option>
+                    </select>
+                </div>
+
+                <!-- Payment Type Filter -->
+                <div class="form-group hidden-field" id="reportPaymentTypeGroup">
+                    <label>Payment Type</label>
+                    <select id="ReportPaymentType">
+                        <option value="">All Payment Types</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Credit">Credit</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>From Date</label>
+                    <input type="date" id="ReportStartDate">
+                </div>
+                <div class="form-group">
+                    <label>To Date</label>
+                    <input type="date" id="ReportEndDate">
+                </div>
+            </div>
+
+            <div class="report-actions">
+                <button type="submit" class="report-btn">Generate Report 📊</button>
+                <div class="total-badge-container">
+                    <span class="total-badge-label" id="totalReportLabel">Total Amount</span>
+                    <span class="total-badge-value" id="totalReportValue">0.00 Rwf</span>
+                </div>
+            </div>
+        </form>
+
+        <div class="table-container" style="margin-top: 24px;">
+            <table class="items-table" id="reportResultTable">
+                <thead id="reportTableHead">
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Qty</th>
+                        <th>Total Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="reportTableBody">
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: #888;">Select criteria above and click 'Generate Report'</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_BASE = 'http://localhost:5000/api';
+    let stockDataList = [];
+    let customersDataList = [];
+    let creditorsDataList = [];
+
+    window.addEventListener('DOMContentLoaded', () => {
+        loadDropdowns();
+        setTodayPaymentDate();
+        handleFormFiltering();
+        handleReportFilterVisibility();
+    });
+
+    function formatRwf(num) {
+        return new Intl.NumberFormat('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }).format(num || 0) + ' Rwf';
+    }
+
+    function toggleMoreActivities() {
+        const container = document.getElementById('navDropdownContainer');
+        const btn = document.getElementById('toggleMoreBtn');
+
+        if (container.classList.contains('visible')) {
+            container.classList.remove('visible');
+            btn.innerHTML = 'More Activities ⚙️';
+            switchTab('transactionsTab');
+        } else {
+            container.classList.add('visible');
+            btn.innerHTML = 'Less Activities ✖';
+            const selectVal = document.getElementById('activitySelect').value;
+            switchTab(selectVal);
+        }
+    }
+
+    function switchTabFromSelect(tabId) {
+        switchTab(tabId);
+    }
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        const targetTab = document.getElementById(tabId);
+        if (targetTab) {
+            targetTab.classList.add('active');
+        }
+    }
+
+    function setDefault30DaysDate() {
+        const dateInput = document.getElementById('PaymentDate');
+        const futureDate = new Date();
+        futureDate.setDate(futureDate.getDate() + 30);
+        dateInput.value = futureDate.toISOString().split('T')[0];
+    }
+
+    function setTodayPaymentDate() {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('PaymentDatePay').value = today;
+    }
+
+    function calculateTotals() {
+        const qty = parseInt(document.getElementById('Quantity').value, 10) || 0;
+        const purchasePrice = parseFloat(document.getElementById('PurchasePrice').value) || 0;
+        const salePrice = parseFloat(document.getElementById('SalePrice').value) || 0;
+
+        document.getElementById('TotalPurchase').value = formatRwf(purchasePrice * qty);
+        document.getElementById('TotalSale').value = formatRwf(salePrice * qty);
+    }
+
+    function handleFormFiltering() {
+        const paymentType = document.getElementById('PaymentType').value;
+        const transactionType = document.getElementById('TransactionType').value;
+
+        const custGroup = document.getElementById('customerGroup');
+        const credGroup = document.getElementById('creditorGroup');
+        const dateGroup = document.getElementById('paymentDateGroup');
+        const totalSaleGroup = document.getElementById('totalSaleGroup');
+        const totalPurchaseGroup = document.getElementById('totalPurchaseGroup');
+
+        const custSelect = document.getElementById('TransCustomerID');
+        const credSelect = document.getElementById('TransCreditorID');
+
+        if (transactionType === 'Sales') {
+            totalSaleGroup.classList.remove('hidden-field');
+            totalPurchaseGroup.classList.add('hidden-field');
+        } else {
+            totalPurchaseGroup.classList.remove('hidden-field');
+            totalSaleGroup.classList.add('hidden-field');
+        }
+
+        calculateTotals();
+
+        if (paymentType === 'Cash') {
+            custGroup.classList.add('hidden-field');
+            credGroup.classList.add('hidden-field');
+            dateGroup.classList.add('hidden-field');
+
+            custSelect.removeAttribute('required');
+            credSelect.removeAttribute('required');
+        } else {
+            dateGroup.classList.remove('hidden-field');
+            setDefault30DaysDate();
+
+            if (transactionType === 'Sales') {
+                custGroup.classList.remove('hidden-field');
+                credGroup.classList.add('hidden-field');
+                
+                custSelect.setAttribute('required', 'required');
+                credSelect.removeAttribute('required');
+            } else {
+                credGroup.classList.remove('hidden-field');
+                custGroup.classList.add('hidden-field');
+
+                credSelect.setAttribute('required', 'required');
+                custSelect.removeAttribute('required');
+            }
+        }
+    }
+
+    function handleReportFilterVisibility() {
+        const reportType = document.getElementById('ReportType').value;
+        const selectedEntityScope = document.querySelector('input[name="reportEntityScope"]:checked')?.value || 'All';
+
+        const entityFrame = document.getElementById('reportEntityFrame');
+        const custGroup = document.getElementById('reportCustomerGroup');
+        const credGroup = document.getElementById('reportCreditorGroup');
+        const transTypeGroup = document.getElementById('reportTransTypeGroup');
+        const payTypeGroup = document.getElementById('reportPaymentTypeGroup');
+        const totalLabel = document.getElementById('totalReportLabel');
+
+        // Hide all conditional filters first
+        entityFrame.classList.remove('hidden-field');
+        custGroup.classList.add('hidden-field');
+        credGroup.classList.add('hidden-field');
+        transTypeGroup.classList.add('hidden-field');
+        payTypeGroup.classList.add('hidden-field');
+
+        if (reportType === 'Sales') {
+            totalLabel.innerText = 'Total Amount';
+            payTypeGroup.classList.remove('hidden-field');
+
+            if (selectedEntityScope === 'All') {
+                transTypeGroup.classList.remove('hidden-field');
+            } else if (selectedEntityScope === 'Customer') {
+                custGroup.classList.remove('hidden-field');
+            } else if (selectedEntityScope === 'Creditor') {
+                credGroup.classList.remove('hidden-field');
+            }
+
+        } else if (reportType === 'Payments') { // Paid and Received Money History
+            totalLabel.innerText = 'Total Received';
+            
+            if (selectedEntityScope === 'Customer') {
+                custGroup.classList.remove('hidden-field');
+                payTypeGroup.classList.remove('hidden-field');
+            } else if (selectedEntityScope === 'Creditor') {
+                credGroup.classList.remove('hidden-field');
+                payTypeGroup.classList.remove('hidden-field');
+            }
+
+        } else if (reportType === 'Outstanding') { // Outstanding Credit / Debt Report
+            totalLabel.innerText = 'Total Loan';
+            
+            if (selectedEntityScope === 'Customer') custGroup.classList.remove('hidden-field');
+            if (selectedEntityScope === 'Creditor') credGroup.classList.remove('hidden-field');
+
+        } else if (reportType === 'Stock') {
+            totalLabel.innerText = 'Total Stock Value';
+            entityFrame.classList.add('hidden-field');
+        }
+    }
+
+    async function loadDropdowns() {
+        try {
+            const [stockRes, custRes, credRes] = await Promise.all([
+                fetch(`${API_BASE}/stocks`).catch(() => null),
+                fetch(`${API_BASE}/customers`).catch(() => null),
+                fetch(`${API_BASE}/creditors`).catch(() => null)
+            ]);
+
+            if (stockRes && stockRes.ok) {
+                stockDataList = await stockRes.json();
+                const stockSelect = document.getElementById('StockID');
+                stockSelect.innerHTML = '<option value="">-- Select Stock --</option>' + 
+                    stockDataList.map(s => `<option value="${s.StockID}">${s.Description} (In Stock: ${s.Quantity})</option>`).join('');
+            }
+
+            if (custRes && custRes.ok) {
+                customersDataList = await custRes.json();
+                
+                const custSelect = document.getElementById('TransCustomerID');
+                custSelect.innerHTML = '<option value="">-- Select Customer --</option>' + 
+                    customersDataList.map(c => `<option value="${c.CustomerID}">[ID: ${c.CustomerID}] ${c.CustomerNames} ${c.CustomerNumber ? '| ' + c.CustomerNumber : ''}</option>`).join('');
+
+                const reportCustSelect = document.getElementById('ReportCustomerID');
+                reportCustSelect.innerHTML = '<option value="">All Customers</option>' + 
+                    customersDataList.map(c => `<option value="${c.CustomerID}">[ID: ${c.CustomerID}] ${c.CustomerNames} ${c.CustomerNumber ? '| ' + c.CustomerNumber : ''}</option>`).join('');
+            }
+
+            if (credRes && credRes.ok) {
+                creditorsDataList = await credRes.json();
+                
+                const credSelect = document.getElementById('TransCreditorID');
+                credSelect.innerHTML = '<option value="">-- Select Creditor --</option>' + 
+                    creditorsDataList.map(cr => `<option value="${cr.CreditorID}">[ID: ${cr.CreditorID}] ${cr.CreditorNames} ${cr.CreditorsNumber ? '| ' + cr.CreditorsNumber : ''}</option>`).join('');
+
+                const reportCredSelect = document.getElementById('ReportCreditorID');
+                reportCredSelect.innerHTML = '<option value="">All Creditors</option>' + 
+                    creditorsDataList.map(cr => `<option value="${cr.CreditorID}">[ID: ${cr.CreditorID}] ${cr.CreditorNames} ${cr.CreditorsNumber ? '| ' + cr.CreditorsNumber : ''}</option>`).join('');
+            }
+            
+            togglePaymentEntity();
+        } catch (err) {
+            console.error('Error loading static dropdown data:', err);
+        }
+    }
+
+    function autoFillStockDetails() {
+        const selectedId = document.getElementById('StockID').value;
+        const item = stockDataList.find(s => s.StockID == selectedId);
+
+        if (item) {
+            document.getElementById('Description').value = item.Description || '';
+            document.getElementById('PurchasePrice').value = item.PurchasePrice || 0;
+            document.getElementById('SalePrice').value = item.SalePrice || 0;
+            calculateTotals();
+        }
+    }
+
+    function togglePaymentEntity() {
+        const entityType = document.querySelector('input[name="entityType"]:checked').value;
+        const label = document.getElementById('payEntityLabel');
+        const select = document.getElementById('PayEntitySelect');
+        const tbody = document.getElementById('itemsTableBody');
+
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #888;">Select a customer or creditor to view taken items</td></tr>';
+        document.getElementById('tableGrandTotal').innerText = formatRwf(0);
+        document.getElementById('PaymentAmount').value = '';
+
+        if (entityType === 'Customer') {
+            label.innerText = 'Customer *';
+            let options = '<option value="">-- Select Customer --</option>';
+            customersDataList.forEach(c => {
+                options += `<option value="${c.CustomerID}">${c.CustomerID} | ${c.CustomerNames} | ${c.CustomerNumber || 'N/A'}</option>`;
+            });
+            select.innerHTML = options;
+        } else {
+            label.innerText = 'Creditor *';
+            let options = '<option value="">-- Select Creditor --</option>';
+            creditorsDataList.forEach(cr => {
+                options += `<option value="${cr.CreditorID}">${cr.CreditorID} | ${cr.CreditorNames} | ${cr.CreditorsNumber || 'N/A'}</option>`;
+            });
+            select.innerHTML = options;
+        }
+    }
+
+    async function loadEntityTransactions(entityId) {
+        const tbody = document.getElementById('itemsTableBody');
+        const grandTotalElem = document.getElementById('tableGrandTotal');
+        tbody.innerHTML = '';
+
+        if (!entityId) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #888;">Select a customer or creditor to view taken items</td></tr>';
+            grandTotalElem.innerText = formatRwf(0);
+            return;
+        }
+
+        const entityType = document.querySelector('input[name="entityType"]:checked').value;
+        
+        try {
+            const res = await fetch(`${API_BASE}/transactions`);
+            if (res.ok) {
+                const transactions = await res.json();
+                const filtered = transactions.filter(t => 
+                    t.PaymentType === 'Credit' && 
+                    ((entityType === 'Customer' && t.CustomerID == entityId) || 
+                     (entityType === 'Creditor' && t.CreditorID == entityId))
+                );
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #888;">No credit items recorded for this entity</td></tr>';
+                    grandTotalElem.innerText = formatRwf(0);
+                    return;
+                }
+
+                let grandTotal = 0;
+                filtered.forEach(t => {
+                    const unitPrice = parseFloat(t.TransactionType === 'Sales' ? t.SalePrice : t.PurchasePrice) || 0;
+                    const itemTotal = unitPrice * parseInt(t.Quantity, 10);
+                    grandTotal += itemTotal;
+
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>#${t.TransactionID}</td>
+                            <td>${t.Description || 'N/A'}</td>
+                            <td>${formatRwf(unitPrice)}</td>
+                            <td>${t.Quantity}</td>
+                            <td>${formatRwf(itemTotal)}</td>
+                        </tr>
+                    `;
+                });
+
+                grandTotalElem.innerText = formatRwf(grandTotal);
+                document.getElementById('PaymentAmount').value = grandTotal.toFixed(2);
+            }
+        } catch (err) {
+            console.error('Failed to load transaction table data:', err);
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: red;">Error loading item details</td></tr>';
+        }
+    }
+
+    async function generateReport(e) {
+        e.preventDefault();
+        const type = document.getElementById('ReportType').value;
+        const entityScope = document.querySelector('input[name="reportEntityScope"]:checked')?.value || 'All';
+        const startDate = document.getElementById('ReportStartDate').value;
+        const endDate = document.getElementById('ReportEndDate').value;
+
+        const customerId = document.getElementById('ReportCustomerID').value;
+        const creditorId = document.getElementById('ReportCreditorID').value;
+        const transType = document.getElementById('ReportTransType').value;
+        const paymentType = document.getElementById('ReportPaymentType').value;
+
+        const thead = document.getElementById('reportTableHead');
+        const tbody = document.getElementById('reportTableBody');
+        const totalValueElem = document.getElementById('totalReportValue');
+
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Loading Report...</td></tr>';
+
+        try {
+            let queryParams = `type=${type}&entityScope=${entityScope}&start=${startDate}&end=${endDate}`;
+            if (customerId) queryParams += `&customerId=${customerId}`;
+            if (creditorId) queryParams += `&creditorId=${creditorId}`;
+            if (transType && entityScope === 'All') queryParams += `&transType=${transType}`;
+            if (paymentType) queryParams += `&paymentType=${paymentType}`;
+
+            const res = await fetch(`${API_BASE}/reports?${queryParams}`);
+
+            if (res.ok) {
+                const data = await res.json();
+                
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #888;">No matching records found</td></tr>';
+                    totalValueElem.innerText = formatRwf(0);
+                    return;
+                }
+
+                let totalSum = 0;
+
+                if (type === 'Sales') {
+                    thead.innerHTML = `<tr><th>Date</th><th>Type</th><th>Description</th><th>Qty</th><th>Total Amount</th></tr>`;
+                    tbody.innerHTML = data.map(r => {
+                        const amt = (parseFloat(r.Quantity) || 0) * (r.TransactionType === 'Sales' ? parseFloat(r.SalePrice) : parseFloat(r.PurchasePrice));
+                        totalSum += amt || 0;
+                        return `
+                            <tr>
+                                <td>${r.TransactionDate ? r.TransactionDate.split('T')[0] : 'N/A'}</td>
+                                <td>${r.TransactionType}</td>
+                                <td>${r.Description || 'N/A'}</td>
+                                <td>${r.Quantity}</td>
+                                <td>${formatRwf(amt)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else if (type === 'Stock') {
+                    thead.innerHTML = `<tr><th>Stock ID</th><th>Description</th><th>Qty In Stock</th><th>Sale Price</th><th>Exp. Date</th></tr>`;
+                    tbody.innerHTML = data.map(r => {
+                        const amt = (parseFloat(r.SalePrice) || 0) * (parseInt(r.Quantity, 10) || 0);
+                        totalSum += amt;
+                        return `
+                            <tr>
+                                <td>#${r.StockID}</td>
+                                <td>${r.Description}</td>
+                                <td>${r.Quantity}</td>
+                                <td>${formatRwf(r.SalePrice)}</td>
+                                <td>${r.ExpiredDate ? r.ExpiredDate.split('T')[0] : 'N/A'}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else if (type === 'Payments') { // Paid and Received Money History
+                    thead.innerHTML = `<tr><th>Pay ID</th><th>Date</th><th>Entity Info</th><th>Paid Amount</th><th>Remaining Balance</th><th>Status</th></tr>`;
+                    
+                    tbody.innerHTML = data.map(r => {
+                        const isCustomer = !!r.CustomerID;
+                        let entityName = isCustomer 
+                            ? `${r.CustomerNames || 'Customer #' + r.CustomerID} ${r.CustomerNumber ? '(' + r.CustomerNumber + ')' : ''}`
+                            : `${r.CreditorNames || 'Creditor #' + r.CreditorID} ${r.CreditorsNumber ? '(' + r.CreditorsNumber + ')' : ''}`;
+
+                        const paidAmount = parseFloat(r.PaymentAmount) || 0;
+                        const remainingBalance = parseFloat(r.Balance) || 0;
+                        totalSum += paidAmount;
+
+                        return `
+                            <tr>
+                                <td>#${r.PaymentID}</td>
+                                <td>${r.PaymentDate ? r.PaymentDate.split('T')[0] : 'N/A'}</td>
+                                <td>${entityName}</td>
+                                <td>${formatRwf(paidAmount)}</td>
+                                <td style="font-weight: 600; color: ${remainingBalance > 0 ? '#d9534f' : '#28a745'}">${formatRwf(remainingBalance)}</td>
+                                <td>${r.PaymentStatus}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else if (type === 'Outstanding') { // Outstanding Credit / Debt Report
+                    thead.innerHTML = `<tr><th>TX ID</th><th>Entity Info</th><th>Due Date</th><th>Type</th><th>Unpaid Balance</th></tr>`;
+                    
+                    tbody.innerHTML = data.map(r => {
+                        const isCustomer = !!r.CustomerID;
+                        let entityName = isCustomer 
+                            ? `${r.CustomerNames || 'Cust #' + r.CustomerID} ${r.CustomerNumber ? '(' + r.CustomerNumber + ')' : ''}`
+                            : `${r.CreditorNames || 'Cred #' + r.CreditorID} ${r.CreditorsNumber ? '(' + r.CreditorsNumber + ')' : ''}`;
+
+                        const amt = parseFloat(r.TransTotal) || 0;
+                        totalSum += amt;
+
+                        return `
+                            <tr>
+                                <td>#${r.TransactionID}</td>
+                                <td>${entityName}</td>
+                                <td>${r.PaymentDate ? r.PaymentDate.split('T')[0] : 'N/A'}</td>
+                                <td>${r.TransactionType}</td>
+                                <td style="font-weight:600; color: #d9534f;">${formatRwf(r.EntityRemainingBalance)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+
+                totalValueElem.innerText = formatRwf(totalSum);
+            }
+        } catch (err) {
+            console.error('Error generating report:', err);
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: red;">Error generating report</td></tr>';
+            totalValueElem.innerText = formatRwf(0);
+        }
+    }
+
+    async function postData(endpoint, data, formElement) {
+        try {
+            const res = await fetch(`${API_BASE}${endpoint}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (res.ok) {
+                alert('Saved successfully!');
+                if (formElement) formElement.reset();
+                await loadDropdowns();
+            } else {
+                const err = await res.json().catch(() => ({}));
+                alert(`Error: ${err.message || 'Failed to save data'}`);
+            }
+        } catch (err) {
+            console.error(`Error sending data to ${endpoint}:`, err);
+            alert('Failed to submit. Please check connection.');
+        }
+    }
+
+    document.getElementById('transactionForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const payload = {
+            TransactionType: document.getElementById('TransactionType').value,
+            StockID: document.getElementById('StockID').value,
+            Description: document.getElementById('Description').value,
+            PurchasePrice: parseFloat(document.getElementById('PurchasePrice').value) || 0,
+            SalePrice: parseFloat(document.getElementById('SalePrice').value) || 0,
+            Quantity: parseInt(document.getElementById('Quantity').value, 10) || 0,
+            PaymentType: document.getElementById('PaymentType').value,
+            PaymentDate: document.getElementById('PaymentDate').value || null,
+            CustomerID: document.getElementById('TransCustomerID').value || null,
+            CreditorID: document.getElementById('TransCreditorID').value || null
+        };
+        postData('/transactions', payload, e.target);
+    });
+
+    document.getElementById('stockForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const payload = {
+            Description: document.getElementById('StockDescription').value,
+            PurchasePrice: parseFloat(document.getElementById('StockPurchasePrice').value) || 0,
+            SalePrice: parseFloat(document.getElementById('StockSalePrice').value) || 0,
+            Quantity: parseInt(document.getElementById('StockQuantity').value, 10) || 0,
+            ItemImage: document.getElementById('StockItemImage').value || null,
+            ExpiredDate: document.getElementById('StockExpiredDate').value || null
+        };
+        postData('/stocks', payload, e.target);
+    });
+
+    document.getElementById('customerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const payload = {
+            CustomerNames: document.getElementById('CustomerNames').value,
+            CustomerAddress: document.getElementById('CustomerAddress').value || null,
+            CustomerNumber: document.getElementById('CustomerNumber').value || null,
+            Photo: document.getElementById('CustomerPhoto').value || null
+        };
+        postData('/customers', payload, e.target);
+    });
+
+    document.getElementById('creditorForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const payload = {
+            CreditorNames: document.getElementById('CreditorNames').value,
+            CreditorAddress: document.getElementById('CreditorAddress').value || null,
+            CreditorsNumber: document.getElementById('CreditorsNumber').value || null,
+            Photo: document.getElementById('CreditorsPhoto').value || null
+        };
+        postData('/creditors', payload, e.target);
+    });
+
+    document.getElementById('paymentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entityType = document.querySelector('input[name="entityType"]:checked').value;
+        const selectedEntityId = document.getElementById('PayEntitySelect').value;
+
+        const payload = {
+            CustomerID: entityType === 'Customer' ? selectedEntityId : null,
+            CreditorID: entityType === 'Creditor' ? selectedEntityId : null,
+            PaymentAmount: parseFloat(document.getElementById('PaymentAmount').value) || 0,
+            PaymentDate: document.getElementById('PaymentDatePay').value,
+            PaymentStatus: document.getElementById('PayPaymentStatus').value
+        };
+        postData('/payments', payload, e.target);
+    });
+</script>
+</body>
+</html>
